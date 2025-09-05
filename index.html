@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днем Рождения!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        
+        body {
+            font-family: 'Pacifico', cursive;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 20px;
+        }
+        
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .birthday-text {
+            font-size: 2.8rem;
+            color: #ff4081;
+            text-align: center;
+            margin-bottom: 15px;
+            opacity: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            animation: text-fly-in 1s forwards 1s;
+        }
+        
+        .age {
+            font-size: 4.5rem;
+            font-weight: bold;
+            color: #3f51b5;
+            opacity: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            animation: text-fly-in 1s forwards 1.5s;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes text-fly-in {
+            0% { 
+                opacity: 0;
+                transform: translateY(100px) scale(0.5);
+            }
+            100% { 
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .cake-container {
+            width: 400px;
+            height: 400px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 20px 45px rgba(120, 76, 10, 0.25);
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .cake {
+            width: 100%;
+            position: absolute;
+            bottom: 60px;
+        }
+        
+        .bottom-layer,
+        .top-layer,
+        .middle-layer {
+            height: 80px;
+            width: 240px;
+            position: relative;
+            margin: auto;
+            background-repeat: repeat;
+            background-size: 100% 100%, 60px 100px;
+            background-position: 28px 0;
+            background-image: linear-gradient(
+                transparent 50px,
+                #e3a953 50px,
+                #e3a953 60px,
+                transparent 60px
+            ),
+            radial-gradient(circle at 30px 5px, #713e16 30px, #eac284 31px);
+        }
+        
+        .middle-layer {
+            transform: scale(0.85);
+            top: 72px;
+            animation: rise-1 2s forwards;
+        }
+        
+        @keyframes rise-1 {
+            100% {
+                top: 7px;
+            }
+        }
+        
+        .top-layer {
+            transform: scale(0.7);
+            top: 144px;
+            animation: rise-2 2s 2s forwards;
+        }
+        
+        @keyframes rise-2 {
+            100% {
+                top: 26px;
+            }
+        }
+        
+        .candle-container {
+            position: absolute;
+            width: 100%;
+            bottom: 262px;
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            z-index: 10;
+            opacity: 0;
+        }
+        
+        .candle-item {
+            position: relative;
+            width: 15px;
+            height: 45px;
+        }
+        
+        .candle {
+            background: repeating-linear-gradient(
+                45deg,
+                #fd3018 0,
+                #fd3018 5px,
+                #ffa89e 5px,
+                #ffa89e 10px
+            );
+            height: 45px;
+            width: 15px;
+            position: absolute;
+            bottom: 0;
+            border-radius: 3px;
+        }
+        
+        .flame {
+            position: absolute;
+            height: 16px;
+            width: 16px;
+            background-color: #ffee54;
+            border-radius: 0 50% 50% 50%;
+            transform: rotate(45deg);
+            bottom: 50px;
+            left: -0.5px;
+            box-shadow: 0 0 10px 5px rgba(255, 238, 84, 0.7);
+            animation: flicker 0.8s infinite alternate;
+            opacity: 0;
+        }
+        
+        @keyframes flicker {
+            0% { transform: rotate(45deg) scale(1); }
+            25% { transform: rotate(43deg) scale(1.1); }
+            50% { transform: rotate(47deg) scale(0.9); }
+            75% { transform: rotate(44deg) scale(1.05); }
+            100% { transform: rotate(46deg) scale(1); }
+        }
+        
+        .wish-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem;
+            color: #795548;
+            text-align: center;
+            margin-top: 20px;
+            opacity: 0.9;
+            max-width: 80%;
+            line-height: 1.4;
+        }
+        
+        .blow-button {
+            margin-top: 25px;
+            padding: 14px 30px;
+            background: linear-gradient(to right, #ff4081 0%, #f50057 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Pacifico', cursive;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            z-index: 20;
+        }
+        
+        .blow-button:active {
+            transform: scale(0.95);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .cake-piece {
+            position: absolute;
+            font-size: 2.2rem;
+            opacity: 0;
+            z-index: 1;
+        }
+        
+        .result-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.92);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.2s;
+            z-index: 30;
+        }
+        
+        .result-content {
+            text-align: center;
+            font-family: 'Pacifico', cursive;
+            color: #ff4081;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+        
+        .lily-bouquet {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin-top: 20px;
+        }
+        
+        .lily {
+            position: absolute;
+            width: 40px;
+            height: 100px;
+            background: linear-gradient(to bottom, #ffffff 0%, #f8f8ff 100%);
+            border-radius: 50% 50% 40% 40%;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+        }
+        
+        .lily:before {
+            content: "";
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #ff69b4;
+            border-radius: 50%;
+            top: 20px;
+            left: 5px;
+            opacity: 0.7;
+        }
+        
+        .lily:after {
+            content: "";
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: #ffd700;
+            border-radius: 50%;
+            top: 27px;
+            left: 12px;
+        }
+        
+        .lily-stem {
+            position: absolute;
+            width: 6px;
+            height: 120px;
+            background: linear-gradient(to bottom, #7cfc00 0%, #32cd32 100%);
+            border-radius: 3px;
+            top: 100px;
+            left: 17px;
+            z-index: -1;
+        }
+        
+        .lily-leaf {
+            position: absolute;
+            width: 30px;
+            height: 15px;
+            background: #32cd32;
+            border-radius: 50% 0 50% 50%;
+            transform: rotate(-30deg);
+            top: 150px;
+            left: 0;
+            z-index: -1;
+        }
+        
+        .petal {
+            position: absolute;
+            width: 30px;
+            height: 50px;
+            background: #fff;
+            border-radius: 50%;
+            opacity: 0.9;
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            opacity: 0;
+            z-index: 5;
+        }
+    </style>
+</head>
+<body>
+    <div class="content-wrapper">
+        <div class="birthday-text">Happy Birthday!</div>
+        <div class="age">19</div>
+        
+        <div class="cake-container">
+            <div class="cake">
+                <div class="top-layer"></div>
+                <div class="middle-layer"></div>
+                <div class="bottom-layer"></div>
+            </div>
+            <div class="candle-container">
+                <!-- Свечи будут добавлены через JS -->
+            </div>
+        </div>
+        
+        <div class="wish-text">Загадай желание и задуй свечи!</div>
+        <button class="blow-button">Задуть свечи</button>
+    </div>
+    
+    <div class="result-container">
+        <div class="result-content">
+            <p>Моя Няшечка Вкусняшечка!</p>
+            <p>Я очень рада что наши миры встретились,Люблю и Ценю! 💖</p>
+        </div>
+        <div class="lily-bouquet">
+            <!-- Лилии будут созданы через JS -->
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const candleContainer = document.querySelector('.candle-container');
+            const blowButton = document.querySelector('.blow-button');
+            const resultContainer = document.querySelector('.result-container');
+            const lilyBouquet = document.querySelector('.lily-bouquet');
+            
+            // Создаем кусочки торта
+            const cakePieces = ['🍰', '🎂', '🧁', '🥮', '🍬', '🍭', '🎁', '⭐'];
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const piece = document.createElement('div');
+                    piece.className = 'cake-piece';
+                    piece.textContent = cakePieces[Math.floor(Math.random() * cakePieces.length)];
+                    piece.style.left = Math.random() * 100 + 'vw';
+                    piece.style.top = '-50px';
+                    document.body.appendChild(piece);
+                    
+                    // Анимация падения
+                    const animationDuration = 3 + Math.random() * 2;
+                    piece.style.transition = `top ${animationDuration}s linear, transform ${animationDuration}s ease, opacity ${animationDuration}s ease`;
+                    
+                    setTimeout(() => {
+                        piece.style.top = '100vh';
+                        piece.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+                        piece.style.opacity = '0.7';
+                    }, 10);
+                    
+                    // Удаляем после падения
+                    setTimeout(() => {
+                        piece.remove();
+                    }, animationDuration * 1000 + 100);
+                }, i * 250);
+            }
+            
+            // Создаем конфетти
+            for (let i = 0; i < 50; i++) {
+                createConfetti();
+            }
+            
+            // Создаем свечи после полного формирования торта (через 4 секунды)
+            setTimeout(() => {
+                candleContainer.style.opacity = '1';
+                candleContainer.style.transition = 'opacity 1s';
+                
+                // Создаем 5 свечей
+                for (let i = 0; i < 3; i++) {
+                    const candleItem = document.createElement('div');
+                    candleItem.className = 'candle-item';
+                    
+                    const candle = document.createElement('div');
+                    candle.className = 'candle';
+                    
+                    const flame = document.createElement('div');
+                    flame.className = 'flame';
+                    
+                    candleItem.appendChild(candle);
+                    candleItem.appendChild(flame);
+                    candleContainer.appendChild(candleItem);
+                    
+                    // Анимация появления пламени с задержкой для каждой свечи
+                    setTimeout(() => {
+                        flame.style.opacity = '1';
+                        flame.style.transition = 'opacity 0.5s';
+                    }, i * 300);
+                }
+            }, 4000); // 4 секунды - время полного формирования торта
+            
+            // Обработка нажатия на кнопку
+            blowButton.addEventListener('click', function() {
+                const flames = document.querySelectorAll('.flame');
+                
+                // Гасим свечи
+                flames.forEach(flame => {
+                    flame.style.opacity = '0';
+                    flame.style.transition = 'opacity 0.5s';
+                });
+                
+                // Прячем кнопку
+                blowButton.style.opacity = '0';
+                blowButton.style.pointerEvents = 'none';
+                
+                // Создаем букет лилий
+                createLilies();
+                
+                // Показываем результат
+                setTimeout(() => {
+                    resultContainer.style.opacity = '1';
+                    resultContainer.style.pointerEvents = 'all';
+                    
+                    // Создаем больше конфетти
+                    for (let i = 0; i < 30; i++) {
+                        setTimeout(() => createConfetti(), i * 100);
+                    }
+                }, 1000);
+            });
+            
+            // Функция создания конфетти
+            function createConfetti() {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.backgroundColor = getRandomColor();
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-20px';
+                document.body.appendChild(confetti);
+                
+                // Анимация конфетти
+                setTimeout(() => {
+                    const animationDuration = 3 + Math.random() * 3;
+                    confetti.style.transition = `top ${animationDuration}s ease-in, left ${animationDuration}s ease-out, opacity ${animationDuration}s ease`;
+                    confetti.style.top = '100vh';
+                    confetti.style.left = (Math.random() * 30 + 35) + 'vw';
+                    confetti.style.opacity = '0.8';
+                    
+                    // Удаляем после анимации
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, animationDuration * 1000);
+                }, 10);
+            }
+            
+            // Функция получения случайного цвета
+            function getRandomColor() {
+                const colors = ['#ff4081', '#3f51b5', '#4caf50', '#ffc107', '#9c27b0', '#00bcd4'];
+                return colors[Math.floor(Math.random() * colors.length)];
+            }
+            
+            // Функция создания лилий
+            function createLilies() {
+                const positions = [
+                    {top: 50, left: 30, rotate: -15},
+                    {top: 30, left: 90, rotate: 0},
+                    {top: 50, left: 150, rotate: 15},
+                    {top: 80, left: 60, rotate: -10},
+                    {top: 80, left: 120, rotate: 10}
+                ];
+                
+                positions.forEach((pos, index) => {
+                    setTimeout(() => {
+                        const lily = document.createElement('div');
+                        lily.className = 'lily';
+                        lily.style.top = pos.top + 'px';
+                        lily.style.left = pos.left + 'px';
+                        lily.style.transform = `rotate(${pos.rotate}deg)`;
+                        
+                        const stem = document.createElement('div');
+                        stem.className = 'lily-stem';
+                        
+                        const leaf1 = document.createElement('div');
+                        leaf1.className = 'lily-leaf';
+                        
+                        const leaf2 = document.createElement('div');
+                        leaf2.className = 'lily-leaf';
+                        leaf2.style.left = '25px';
+                        leaf2.style.transform = 'rotate(30deg)';
+                        
+                        lily.appendChild(stem);
+                        lily.appendChild(leaf1);
+                        lily.appendChild(leaf2);
+                        
+                        // Добавляем лепестки
+                        for (let i = 0; i < 6; i++) {
+                            const petal = document.createElement('div');
+                            petal.className = 'petal';
+                            petal.style.transform = `rotate(${i * 60}deg)`;
+                            petal.style.top = '-10px';
+                            lily.appendChild(petal);
+                        }
+                        
+                        lilyBouquet.appendChild(lily);
+                        
+                        // Анимация появления
+                        setTimeout(() => {
+                            lily.style.transition = 'opacity 1s ease-in';
+                            lily.style.opacity = '1';
+                        }, 10);
+                    }, index * 300);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
